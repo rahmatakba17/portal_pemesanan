@@ -14,8 +14,12 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('index', function () {
-    return view('landing_page/index')->name('index');
+Route::get('/', function () {
+    return view('landing_page.index');
+})->name('index');
+
+Route::get('/index', function () {
+    return view('landing_page.index');
 });
 
 Route::post('/proses_form_pemesanan', [FormPemesanController::class, 'proses_form_pemesanan'])->name('page_proses_form_pemesanan');
